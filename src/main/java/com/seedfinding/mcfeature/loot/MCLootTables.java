@@ -923,6 +923,19 @@ public class MCLootTables {
 		)
 	);
 
+	public static final Supplier<LootTable> TRIAL_CHAMBERS_CORRIDOR_POT = () -> new LootTable(
+		new LootPool(new ConstantRoll(1),
+			new ItemEntry(Items.EMERALD, 125).apply(version -> SetCountFunction.uniform(1.0F, 3.0F)),
+			new ItemEntry(Items.ARROW, 100).apply(version -> SetCountFunction.uniform(2.0F, 8.0F)),
+			new ItemEntry(Items.IRON_INGOT, 100).apply(version -> SetCountFunction.uniform(1.0F, 2.0F)),
+			new ItemEntry(Items.TRIAL_KEY, 10).apply(version -> SetCountFunction.constant(1)),
+			new ItemEntry(Items.MUSIC_DISC_CREATOR_MUSIC_BOX, 5),
+			new ItemEntry(Items.DIAMOND, 5).apply(version -> SetCountFunction.uniform(1.0F, 2.0F)),
+			new ItemEntry(Items.EMERALD_BLOCK, 5).apply(version -> SetCountFunction.constant(1)),
+			new ItemEntry(Items.DIAMOND_BLOCK).apply(version -> SetCountFunction.constant(1))
+		)
+	);
+
 	public static final HashMap<String, Supplier<LootTable>> ALL_LOOT_TABLE = new HashMap<String, Supplier<LootTable>>() {{
 		put("gameplay/fishing", FISHING);
 		put("gameplay/fishing/fish", FISHING_FISH);
@@ -969,6 +982,7 @@ public class MCLootTables {
 		put("archaeology/trail_ruins_rare", TRAIL_RUINS_ARCHAEOLOGY_RARE);
 		put("archaeology/ocean_ruin_warm", OCEAN_RUIN_WARM_ARCHAEOLOGY);
 		put("archaeology/ocean_ruin_cold", OCEAN_RUIN_COLD_ARCHAEOLOGY);
+		put("pots/trial_chambers/corridor", TRIAL_CHAMBERS_CORRIDOR_POT);
 	}};
 
 }
